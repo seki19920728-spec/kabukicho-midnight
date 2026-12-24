@@ -51,19 +51,8 @@ em{font-style:normal;color:#ff4267;text-shadow:0 4px 0 #650323,0 0 28px #ed12445
 #help{bottom:6%}#book{position:absolute;top:12%;right:3%;font-size:13px;border-radius:6px;padding:10px 14px;background:#14101bcf;border-left:3px solid #ffd893}
 #memo,#doorMemo{color:#ffdd94;word-spacing:4px}
 #routeBar{background:#ffffff3b;height:3px;margin:8px 0;width:190px}#routeFill{height:100%;background:#ffdf91}
-#decision,#arrival{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;background:#09071473;z-index:8;pointer-events:auto}
-#decision section,#doors{background:linear-gradient(135deg,#211726f7,#0e0e1bf7);border:1px solid #ffdcab60;border-radius:18px;box-shadow:0 20px 60px #0009;text-align:center;padding:28px;width:min(94vw,590px)}
-#decision h2{font-size:clamp(17px,2vw,23px);line-height:1.6;margin:18px 0}
-#decision button{width:48%;background:#302c3a;border-radius:10px;padding:17px 6px;vertical-align:top;border:1px solid #ffffff42}
-#decision #risk{background:#631532;border-color:#ff6388}
-#decision button span{display:block;font-size:13px;margin-top:6px;color:#ffeac4}#decision p{font-size:13px;color:#d4d0d5}
-#lastDeal,#doors small{font-size:11px;letter-spacing:0}
-#doors{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:min(95vw,750px);padding:14px;pointer-events:auto}
-#questionDoor{font-size:18px}#doorMemo{margin:3px 0 10px;font-size:15px}
-#roomList{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#roomList button{border:1px solid;border-radius:7px;padding:12px 2px;font-size:15px}
 button:disabled{opacity:.38}#ring{font-size:12px;color:#ffe2a6}
-#arrival{align-content:end;padding:0 4% 11vh;text-align:center;background:linear-gradient(transparent 40%,#100815df)}
+#arrival{position:absolute;inset:0;display:grid;justify-items:center;z-index:5;pointer-events:none;align-content:end;padding:0 4% 11vh;text-align:center;background:linear-gradient(transparent 40%,#100815df)}
 #arrival h2{font-size:clamp(21px,4vw,54px);margin:7px 0}
 @media(max-width:680px){#menu{top:14%}h1{font-size:15vw}#subtitle{font-size:13px}#edition{font-size:10px}#book{top:14%;font-size:10px;padding:6px}#routeBar{width:120px}#credit{font-size:8px}#roomList{grid-template-columns:1fr 1fr}#doors,#decision section{padding:12px}#decision button{font-size:14px}#decision button span{font-size:11px}#help{font-size:10px}}
 @media(max-height:630px){#menu{top:4%}h1{font-size:11vh;margin:8px 0}#help{display:none}#menu #play{padding:10px 14px;margin:5px 0}#decision section{padding:11px}#decision h2,#decision p{margin:6px 0}#doors{bottom:1%;padding:7px}#doors button{padding:6px}#credit{font-size:8px}}
@@ -154,12 +143,6 @@ button:hover{transform:translateY(-2px)}
 #sprint{top:69%;padding:13px 28px 17px;background:#080b19ed;border:1px solid #fff4;width:min(82vw,340px)}
 #sprintKey{display:block;font-size:32px}#sprintLine{background:var(--acid);height:5px;margin-top:6px}
 #sprintCount{font:bold 11px monospace;letter-spacing:.23em}
-#decision section,#doors{background:#0b0e1af7;border:1px solid #ffffff45;border-top:4px solid var(--acid);border-radius:3px}
-#decision button,#roomList button{border-radius:3px}
-#decision #risk{background:#cfff4114;color:var(--acid);border-color:var(--acid)}
-#decision #safe{background:#212738}
-#decision #reward,#location{color:var(--acid)}
-#decision p{line-height:1.7;margin:12px auto}
 #arrival h2{color:var(--acid);text-shadow:2px 2px 8px #070811}
 @media(pointer:coarse),(max-width:760px){
  #drive{right:2%;top:18%;bottom:auto;width:105px;padding:4px}#special{padding:7px;font-size:12px}
@@ -215,17 +198,15 @@ button:hover{transform:translateY(-2px)}
 .phone #heat,.phone #task,.phone #domino,.phone #buffs{font-size:11px;padding:4px 8px;margin-top:4px}
 .phone #time{left:calc(50% + 27px);top:var(--t);font-size:23px;padding:7px 15px}
 .phone #book{right:var(--r);top:calc(var(--t) + 52px);font-size:11px;padding:5px 9px}
-.phone #notice{position:fixed;left:50%;top:calc(var(--t) + 136px);transform:translateX(-50%);width:max-content;max-width:92vw;font-size:13px;padding:7px 12px;margin:0;border:0;border-bottom:2px solid var(--acid);text-align:center}
+.phone #notice{position:fixed;left:50%;top:calc(var(--t) + 204px);transform:translateX(-50%);width:max-content;max-width:92vw;font-size:13px;padding:7px 12px;margin:0;border:0;border-bottom:2px solid var(--acid);text-align:center}
 .phone #aim{display:none}
 .phone #meter,.phone #mash,.phone #mash.mini{bottom:calc(var(--b) + 178px);width:min(92vw,380px)}
 .phone #meter{padding:8px 16px;font-size:14px;background:#080b18e0}.phone #track{margin:8px 0;height:20px}.phone #needle{height:30px;top:-5px;width:6px}.phone #choice{font-size:12px}
 .phone #mash{bottom:calc(var(--b) + 140px)}.phone #mash.mini{bottom:calc(var(--b) + 132px);left:calc(var(--l) + 66px);width:130px;padding:4px 8px}
-.phone #chain{top:auto;right:auto;left:50%;transform:translateX(-50%);top:calc(var(--t) + 178px);font-size:22px}
-.phone #alarm{top:calc(var(--t) + 178px);padding:8px 16px 11px}
+.phone #chain{top:auto;right:auto;left:50%;transform:translateX(-50%);top:calc(var(--t) + 244px);font-size:22px}
+.phone #alarm{top:calc(var(--t) + 244px);padding:8px 16px 11px}
 .phone #sprint{top:62%;pointer-events:none}
 .phone #difficulty button{padding:13px 13px;font-size:12px}.phone #sideMenu button{padding:12px 11px}
-.phone #decision button{min-height:78px}.phone #roomList button{min-height:54px;font-size:16px}.phone #ring{min-height:44px}
-.phone #decision p:not(#reward){display:none}
 .phone #flare{top:40%}.phone #flareText{font-size:clamp(34px,10vw,64px)}
 @media(orientation:landscape){
  .phone #subtitle{white-space:normal;font-size:12px}.phone #titleArt{font-size:12vh}.phone #flare{top:38%}
@@ -238,15 +219,39 @@ button:hover{transform:translateY(-2px)}
  .phone #touch #hit{width:112px;height:112px}.phone #drive{bottom:calc(var(--b) + 118px);width:112px}
  .phone #sprint{top:auto;bottom:0;transform:translate(-50%,0) skew(-10deg)}
 }
+/* 笑いとハラハラ */
+#lone{margin-top:6px;background:#080b17df;padding:6px 10px;border-left:3px solid #ffd84d;font:800 13px system-ui;width:170px}#lone i{display:block;height:6px;background:#ffffff2e;margin-top:4px}#lone i b{display:block;height:100%;width:0;background:#ffd84d}#lone.on{background:#ffd84d;color:#1c1300}#lone.on i b{background:#e0243f}
+#glow{position:fixed;inset:0;opacity:0;pointer-events:none;box-shadow:inset 0 0 17vmin 2vmin #ffc62fb8}
+.say{position:fixed;left:0;top:0;z-index:2;max-width:46vw;width:max-content;padding:8px 13px;border-radius:14px;background:#fffdf6;color:#1a1420;font:800 15px/1.35 system-ui;text-align:center;pointer-events:none;box-shadow:0 4px 16px #0007;transform-origin:50% 100%}
+.say[hidden]{display:none}.say:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fffdf6}
+.say.love{background:#ffe3ec}.say.love:after{border-top-color:#ffe3ec}.say.hit{background:#ffe14d;transform-origin:50% 100%}.say.hit:after{border-top-color:#ffe14d}.say.cop{background:#dbe7ff}.say.cop:after{border-top-color:#dbe7ff}
+.say.me{background:#0c1020eb;color:#cfff41;border:1px solid #cfff4188}.say.me:after{border-top-color:#cfff4188}
+#mail{position:fixed;right:2%;top:10%;width:min(330px,46vw);background:#f4f6fbf5;color:#151827;border-radius:14px;padding:10px 14px;font:700 14px/1.4 system-ui;box-shadow:0 8px 26px #0008;pointer-events:none;animation:mail .3s}@keyframes mail{from{transform:translateY(-14px);opacity:0}}
+#mail[hidden]{display:none}#mail small{display:block;letter-spacing:0;color:#5b6280;font-size:11px}#mail span{display:block}#mail em{display:block;color:#c4143c;text-shadow:none;font-weight:900;font-size:13px}
+#card,#zukan{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#05070fb8;pointer-events:auto;overflow-y:auto;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}#card[hidden],#zukan[hidden]{display:none}
+#card>div{width:min(94vw,500px);background:#f7f4ea;color:#17151c;border-top:9px solid var(--hot);padding:18px 24px 16px;box-shadow:0 24px 70px #000c;animation:card .38s cubic-bezier(.2,1.5,.5,1)}@keyframes card{from{transform:translateY(40px) rotate(-2deg);opacity:0}}
+#card.won>div{border-color:#17a673}#card small{color:#6d6877;letter-spacing:0;font-size:12px}#card small b{color:var(--hot)}#card.won small b{color:#0b8a5c}
+#card h2{font:1000 clamp(25px,6.4vw,38px)/1.2 "Hiragino Sans",system-ui;margin:7px 0 3px;letter-spacing:-.03em;text-wrap:balance}#card p{margin:4px 0;font:700 14px/1.55 system-ui}#cardQuip{color:#8a2440}#cardWhy{border-top:1px dashed #b8b2a5;padding-top:8px;margin-top:8px!important}
+#cardRows{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:9px 0;border-block:1px dashed #b8b2a5;padding:8px 0;font:700 13px/1.5 system-ui}#cardRows span{color:#6d6877}#cardRows b{text-align:right}
+#cardNext{color:#1f4e9c}#card button{border-radius:3px}#again{display:block;width:100%;background:#17151c;color:var(--acid);font-size:19px;padding:15px;margin:12px 0 8px}#toTitle{background:none;color:#6d6877;border:1px solid #c5bfb1;padding:9px 14px;font-size:12px;margin-right:12px;box-shadow:none}
+#zukan>div{width:min(94vw,640px);align-self:start;background:#0d1120;border-top:5px solid var(--acid);padding:16px 20px;font:700 13px/1.5 system-ui}#zukan h2{margin:10px 0 4px;font-size:22px}#zukan h2 b,#zukan h3{color:var(--acid)}#zukan h3{margin:14px 0 4px;font-size:14px}#zukan ul{list-style:none;margin:0;padding:0}#zukan li{padding:7px 0;border-bottom:1px solid #ffffff1c;color:#b9bfd2}#zukan li b{display:block;color:#fff;font-size:15px}#zukan li.none,#zukan li.none b{color:#59607a}#zukanBack{padding:10px 14px;font-size:13px}
+#zukan,#zukan *,#card,#card *{touch-action:pan-y}#lost{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center;background:#070a14;color:#cfff41;font:800 17px system-ui}
+#arrival.open h2{font-size:clamp(30px,5vw,60px);animation:card .4s cubic-bezier(.2,1.6,.5,1)}#arrival span{font-size:clamp(14px,2vw,22px);text-wrap:balance}
+#arrival[hidden]{display:none}#statusTitle{font-style:normal}#mission,.say,#card p,#receipt{word-break:auto-phrase}
+@media(max-width:700px){.say{font-size:13px;padding:6px 10px}#card>div{padding:14px 18px}#mail{font-size:12px;padding:8px 11px}}
+@media(max-height:540px){#card>div{width:min(94vw,680px);padding:9px 20px}#card h2{font-size:22px;margin:2px 0}#card p{font-size:12px;margin:2px 0}#cardRows{grid-template-columns:auto 1fr auto 1fr;font-size:12px;margin:5px 0;padding:4px 0}#again{padding:9px;margin:6px 0;font-size:16px}#cardWhy{margin-top:3px!important;padding-top:4px}}
+html.phone{overscroll-behavior:none}
+.phone #lone{width:132px;font-size:11px;padding:4px 8px;margin-top:4px}.phone #lone i{height:5px;margin-top:3px}
+@media(orientation:portrait){.phone #domino{display:none}}.phone #mail{right:var(--r);top:calc(var(--t) + 54px);width:min(44vw,210px);font-size:12px;padding:7px 10px}
+.phone #touch #hit.star{background:#ffd84d;color:#231500;border-color:#fff;box-shadow:0 0 0 7px #ffd84d66}
 #loading{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;padding:20px;background:#070a14;color:#cfff41;font:800 17px system-ui}@media(pointer:coarse){#loading{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#070a14;color:#cfff41;font:800 17px system-ui}}
 </style>
 <body><div id="loading">歌舞伎町を準備中…</div><div id="ui">
 <div id="blackout"></div>
 <div id="menu"><small id="edition">12.24　／　SHINJUKU　　•　　EVE BREAKER</small>
 <div id="statusTitle" hidden></div><h1 id="titleArt">歌舞伎町<br><em>午前０時</em></h1>
-<p id="mission"></p><div id="difficulty"><button id="difficulty0">STANDARD</button><button id="difficulty1">HARD</button><button id="difficulty2">NIGHTMARE</button></div><div id="subtitle"></div><small id="result" hidden></small>
-<div><button id="play">一番街へ出発　→</button>　<small id="best"></small></div>
-<div id="sideMenu"><button id="level" hidden></button><button id="home" hidden>タイトルへ</button><button id="labOpen">タックル研究室</button><button id="walkCity">散歩</button><button id="cast">人物図鑑</button><button id="study">主人公を見る</button></div></div>
+<p id="mission"></p><div id="difficulty"><button id="difficulty0">STANDARD</button><button id="difficulty1">HARD</button><button id="difficulty2">NIGHTMARE</button></div><div id="subtitle"></div><div><button id="play">一番街へ出発　→</button>　<small id="best"></small></div>
+<div id="sideMenu"><button id="level" hidden></button><button id="home" hidden>タイトルへ</button><button id="album">ぼっち図鑑</button><button id="labOpen">タックル研究室</button><button id="walkCity">散歩</button><button id="cast">人物図鑑</button><button id="study">主人公を見る</button></div></div>
 <section id="labPanel" hidden>
 <div id="labTop"><button id="labBack">← 戻る</button><b>タックル研究室</b><button id="labPrev">◀</button><span id="labNumber"></span><button id="labNext">▶</button></div>
 <div id="labBox">
@@ -255,23 +260,19 @@ button:hover{transform:translateY(-2px)}
 <div class="labRow"><label>角度　<span id="labDirection"></span><input type="range" id="labangle" min="-55" max="55" value="-55" step="5"></label><label>勢い　<span id="labPower"></span><input type="range" id="labspeed" min="7" max="18" value="12"></label><label>カメラ<input type="range" id="labcam" min="-50" max="50" value="0"></label></div>
 </div></section>
 <div id="credit">出典：国土交通省 PLATEAU 3D都市モデル 新宿区2025（www.mlit.go.jp/plateau）を加工して作成　／　店名・人物・物語は架空</div>
-<div id="book" hidden>店の目印　<b id="memo"></b></div>
-<div id="decision" hidden><section><small id="location"></small>
-<h2 id="question"></h2>
-<button id="safe"><b>1　回復する</b><span id="detailSafe"></span></button>
-<button id="risk"><b>2　強化に挑戦</b><span id="detailRisk"></span></button>
-<p id="reward"></p><p>次の地点までに成功すると強化・目印・＋4秒・1,800 pt。失敗すると目印を聞き逃す。</p><small id="lastDeal"></small></section></div>
-<div id="doors" hidden><b id="questionDoor"></b><p id="doorMemo"></p>
-<div id="roomList"><button id="room0"></button><button id="room1"></button><button id="room2"></button><button id="room3"></button></div>
-<button id="ring">H　電話で目印を聞く　−5秒</button><small>番号キーかタップで入店　／　間違えると −9秒</small></div>
-<div id="arrival" hidden><small>12.24　／　KABUKICHO</small><h2>ハプニングバーに着きました！</h2><span id="receipt"></span></div>
+<div id="arrival" hidden><small>12.24　／　KABUKICHO</small><h2 id="arrivalWord"></h2><span id="receipt"></span></div>
 <div id="personInfo" hidden><small id="serial"></small><b id="costume"></b><span id="metrics"></span></div><div id="viewer" hidden><small>ドラッグで回転 ・ スクロールで拡大</small><span id="cycling" hidden><button id="prev">← 前の人</button><button id="next">次の人 →</button><button id="together">二人で見る</button><button id="emotion">表情　自動</button></span><button id="idle">待機</button><button id="gait" class="active">歩行</button><button id="fast">早足</button><button id="slow">0.35 ×</button><button id="portrait">顔を拡大</button><button id="detail">服を拡大</button><button id="back">戻る</button></div>
 <div id="duel" hidden><b id="duelLife"></b><span id="duelHint"></span><div id="duelBar"></div></div><div id="hud" hidden>
 <span id="time"></span>
 <div id="scoreBox"><b id="lives"></b><small>SCORE</small><b id="score"></b><div id="bar"></div><div id="ticket"></div><div id="goal"></div><div id="routeBar"><div id="routeFill"></div></div></div>
-<div id="heat" hidden></div><div id="chain"></div><div id="domino" hidden></div><div id="task"></div><div id="buffs"></div><div id="notice"></div>
+<div id="lone" hidden><span id="loneText"></span><i><b id="loneFill"></b></i></div><div id="heat" hidden></div><div id="chain"></div><div id="domino" hidden></div><div id="task"></div><div id="buffs"></div><div id="notice"></div>
 <div id="drive"><button id="special" disabled></button><div id="rail"><div id="power"></div></div></div></div>
-<div id="siren"></div><div id="shade"></div><div id="flare" hidden><div id="flareText"></div><span id="flareDetail"></span></div>
+<div id="siren"></div><div id="glow"></div>
+<div id="say0" class="say" hidden></div><div id="say1" class="say" hidden></div><div id="say2" class="say" hidden></div>
+<div id="mail" hidden><small>着信　<b id="mailFrom"></b></small><span id="mailText"></span><em id="mailGift"></em></div>
+<section id="card" hidden><div><small>今夜の成績表　／　<b id="cardKind"></b></small><h2 id="cardHead"></h2><p id="cardQuip"></p><p id="cardWhy"></p><div id="cardRows"></div><p id="cardNext"></p>
+<button id="again">もう一回走る　↗</button><button id="toTitle">題名へ</button><small id="cardNew"></small></div></section>
+<section id="zukan" hidden><div><button id="zukanBack">← 戻る</button><h2>ぼっち図鑑　<b id="zukanCount"></b></h2><h3>称号</h3><ul id="zukanTitles"></ul><h3>扉の向こう</h3><ul id="zukanOchi"></ul></div></section><div id="shade"></div><div id="flare" hidden><div id="flareText"></div><span id="flareDetail"></span></div>
 <div id="sprint" hidden><span id="sprintCount"></span><b id="sprintKey"></b><div id="sprintLine"></div></div>
 <div id="mash" hidden><b id="mashText"></b><div id="mashTrack"><div id="mashFill"></div></div><span id="mashHelp"></span></div>
 <div id="alarm" hidden><b id="alertText"></b><span id="alertHelp"></span><div id="alertBar"></div></div><div id="contact" hidden></div><div id="burst"></div>
@@ -288,14 +289,14 @@ var texEnd='.bin'
  const show=t=>{const e=document.getElementById('loading');if(e)e.textContent=t}
  try{
   if(!('DecompressionStream' in window))return show('ブラウザが古いため遊べません。iPhone は iOS 16.4 以上が必要です。')
-  const res=await fetch('game.bin?v=88d55e27');if(!res.ok)throw Error(res.status)
-  const total=17629570,reader=res.body.getReader(),got=[];let n=0
+  const res=await fetch('game.bin?v=490ccbe4');if(!res.ok)throw Error(res.status)
+  const total=17644721,reader=res.body.getReader(),got=[];let n=0
   for(;;){const {done,value}=await reader.read();if(done)break;got.push(value);n+=value.length;show('読み込み中　'+Math.min(100,Math.round(100*n/total))+'%')}
   show('歌舞伎町を準備中…')
   let bytes=new Uint8Array(await new Blob(got).arrayBuffer())
   if(bytes[0]===31&&bytes[1]===139)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
   let at=0;const read=new TextDecoder()
-  for(const size of [670972,4990,17476787,24374,542052,5126,46153,15005,7546,4262,13909553,5528,2283051,495687,3619,16935,2020817,230142,43142,9778,14511,7999,15538,6499,22428,5601,23092,4941]){
+  for(const size of [670972,4990,17476787,24374,542052,5126,46153,15005,7546,4262,13909553,5528,2283051,495687,3619,16935,2020817,230142,43142,9795,14512,7999,12184,5744,22794,9850,28065,2923,5370,23302,4941]){
    const s=document.createElement('script');s.textContent=read.decode(bytes.subarray(at,at+size));at+=size
    document.body.append(s);s.remove();await new Promise(r=>setTimeout(r))
   }
