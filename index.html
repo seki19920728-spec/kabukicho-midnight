@@ -1,0 +1,305 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#050711"><title>歌舞伎町 午前０時 | EVE BREAKER</title><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none} body{margin:0;background:#11142f;color:#fff;font:800 16px system-ui,sans-serif;overflow:hidden}canvas,#ui{position:fixed;inset:0}#ui{background:linear-gradient(0deg,#08071d99,transparent 23%,transparent 75%,#08071d88);pointer-events:none}button{pointer-events:auto;cursor:pointer;border:none;color:white;font:inherit;background:#11142dc9;border-radius:40px;padding:12px 18px}button:hover{filter:brightness(1.25)}#sound{position:absolute;right:3%;top:4%;font-size:12px;border:1px solid #ffffff60}
+#menu{position:absolute;left:6%;top:17%;text-shadow:0 4px 20px #09061d}#menu:before{content:"";position:absolute;inset:-30vh -10vw -50vh -8vw;background:linear-gradient(90deg,#090923e8,#09092388 58%,transparent);z-index:-1}small{letter-spacing:.22em;color:#ffe3a1;font-size:12px}h1{font:900 normal clamp(64px,8.6vw,148px)/.82 Impact,system-ui;margin:24px 0;letter-spacing:-.025em;transform:skewX(-9deg);text-shadow:0 6px #341334}em{color:#ff3665;font-style:normal}p{font-size:clamp(15px,1.45vw,24px);line-height:1.6}#play{background:#ffe192;color:#21132c;padding:16px 32px;margin:14px 0;box-shadow:0 5px #d78944;font-size:18px}#help{position:absolute;bottom:4%;left:0;width:100%;text-align:center;font-size:14px;text-shadow:0 2px 6px #000}kbd{border:1px solid #ffffff70;background:#101426bb;padding:4px 8px;border-radius:6px}#hud{position:absolute;top:4%;left:4%;font:900 italic 36px system-ui;text-shadow:1px 2px 5px #121122}#time{position:fixed;left:50%;transform:translateX(-50%);font-variant-numeric:tabular-nums}#chain{font-size:19px;color:#ffda70}#pop,#aim{position:absolute;left:50%;top:28%;transform:translateX(-50%) skew(-9deg);white-space:nowrap;color:#ffea92;text-shadow:0 4px #ad144a,0 0 15px #601239;font-size:clamp(22px,4vw,68px)}#aim{top:79%;font-size:17px;background:#db164ff0;padding:8px 20px;border-radius:8px;color:white}#aim:empty,#pop:empty{display:none}#touch{display:none}#bar{height:4px;background:#ff4269;margin-top:6px}#debug{position:absolute;bottom:10%;right:2%;background:#000b;font:13px monospace} [hidden]{display:none!important}
+@media(pointer:coarse){#touch{display:flex;position:absolute;bottom:4%;width:94%;left:3%;gap:8px}#touch button{padding:18px}#hit{margin-left:auto;background:#f24}#help{display:none}}
+@media(max-width:720px){#menu{top:9%}h1{font-size:14vw;margin:14px 0}#hud{font-size:23px}#sound{font-size:10px;padding:8px}#help{font-size:11px}#play{padding:12px 22px}small{font-size:10px}}
+@media(max-height:540px){#menu{top:5%}h1{font-size:13vh;margin:10px 0}p,#play{margin:5px 0;font-size:14px}}
+#study{display:block;margin-top:14px;border:1px solid #ffffff60;font-size:14px}#viewer{position:absolute;bottom:4%;text-align:center;width:100%;text-shadow:0 1px 6px black}#viewer button{margin:6px;border:1px solid #ffffff55;font-size:14px}#viewer button.active{background:#ffdb87;color:#261633}#viewer small{display:block;margin-bottom:8px} @media(max-height:550px){#study{display:inline-block;margin:0}}
+@media(max-width:610px){#viewer button{padding:9px 10px;margin:3px;font-size:12px}#viewer small{letter-spacing:.08em}}
+#places{display:flex;gap:5px;margin:12px 0 2px;pointer-events:auto}#places a{color:white;font-size:13px;text-decoration:none;background:#101229c9;border:1px solid #ffffff50;border-radius:8px;padding:9px 13px}#places a.current{color:#ffe5ad;border-color:#ffe5ad;background:#553732c9}
+#cast,#study{display:inline-block;font-size:13px;padding:10px 14px;border:1px solid #fff6;margin:8px 5px 0 0}
+#menu{top:12%}#personInfo{position:absolute;top:6%;left:5%;text-shadow:0 1px 6px #000}#personInfo b{display:block;font:700 25px system-ui;margin:7px 0}
+@media(max-height:660px){#menu{top:4%}h1{font-size:12vh;margin:10px 0}#places{margin:4px 0}#play{padding:9px 15px;margin:5px 0}#help{display:none}#menu p{margin:4px 0}#study,#cast,#places a{padding:6px 10px}}
+#viewer button{margin:3px;padding:10px 14px;font-size:13px}#cycling{white-space:nowrap}#personInfo span{font-size:13px}
+@media(max-width:850px){#cycling{display:block}#viewer button{font-size:11px;padding:8px;margin:2px}#personInfo b{font-size:16px}#personInfo span{font-size:11px}}
+#mission span,#result{font-size:clamp(12px,1.14vw,17px);font-weight:600;letter-spacing:.02em;color:#ffe8af}
+#goal{font:800 16px system-ui;letter-spacing:.1em;margin-top:8px}#notice{font:bold 16px system-ui;color:#ffd876;margin-top:8px}
+#burst,#focus{position:fixed;inset:0;pointer-events:none}
+#burst{opacity:0;background:repeating-conic-gradient(from 20deg at 50% 51%,#fff7cd9e 0deg,transparent .6deg 6deg, #ff42784d 7deg,transparent 7.5deg 10deg);mask-image:radial-gradient(ellipse,transparent 35%,black 90%)}
+#focus{box-shadow:inset 0 0 120px #1606338f;background:linear-gradient(transparent 68%,#08051e88)}
+#marker,#iris{position:absolute;width:54px;height:54px;border:2px solid currentColor;border-radius:50%;box-sizing:border-box;box-shadow:0 0 12px currentColor}
+#marker{transform:translate(-50%,-50%);border-style:dashed}#iris{inset:-2px}
+#meter{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);width:min(86vw,410px);padding:14px 24px;border:1px solid #ffffff55;border-radius:16px;text-align:center;background:#0a0b21ed;font-size:15px;box-shadow:0 12px 50px #02011966}
+#track{height:12px;position:relative;margin:13px 0;background:#45445d;border-radius:6px}#window,#needle{position:absolute;height:100%;background:#33d49a;border-radius:4px}
+#window:before{content:"";display:block;background:#a4ffcd;width:var(--core,23%);margin:auto;height:100%}#needle{width:5px;height:24px;top:-6px;background:white;box-shadow:0 0 10px white}
+#choice{font-size:13px;color:#ffdb86}#cue{letter-spacing:.07em}#pop{font-size:clamp(22px,3.2vw,52px)}
+@media(pointer:coarse){#meter{bottom:19%}}
+@media(max-width:700px){#goal,#notice{font-size:11px;letter-spacing:0}#chain{font-size:15px}#mission{max-width:86vw}#meter{box-sizing:border-box}#result{display:block;max-width:85vw}}
+#alarm{position:absolute;top:13%;left:50%;transform:translateX(-50%);background:#330815ee;color:white;border:1px solid #ff426c;padding:10px 21px 13px;border-radius:9px;text-align:center;overflow:hidden;box-shadow:0 6px 25px #3c001979;font-size:clamp(14px,1.3vw,20px);white-space:nowrap}#alertBar{position:absolute;bottom:0;left:0;height:4px;background:#ff426c}#alertHelp{display:block;color:#ffce86;font-size:13px;letter-spacing:.16em}
+@media(max-width:800px){#alarm{top:22%}}
+#subtitle{max-width:min(85vw,510px);font-size:clamp(13px,1.22vw,17px);line-height:1.6;color:#fff1ca;text-wrap:pretty}
+#menu #mission{margin:13px 0 3px}
+#classic,#nextTown{pointer-events:auto;color:#dfdefa;font-size:13px;line-height:2.3;text-underline-offset:4px;margin-right:16px}
+#nextTown{color:#ffdc87}#classic:hover,#nextTown:hover{color:white}
+#duel{position:absolute;left:50%;top:15%;transform:translateX(-50%);background:#21091cef;text-align:center;border:1px solid #ffcd75;border-radius:12px;padding:10px 20px;overflow:hidden;min-width:180px}
+#duelLife{color:#ffcc7e;letter-spacing:.12em;font-size:14px}#duelHint{display:block;font-size:20px;margin:4px 0}
+#duelBar{position:absolute;left:0;bottom:0;background:linear-gradient(90deg,#ffbe75 52%,#71ffe1 52%);height:5px}
+@media(max-width:620px){#duel{top:24%;padding:6px 10px}#places a{font-size:11px;padding:7px}#edition{letter-spacing:.09em}}
+@media(max-height:560px){#menu{max-height:94vh;overflow-y:auto;pointer-events:auto;width:92vw}#menu:before{display:none}#menu #mission{margin:3px 0}}
+#walkCity{font-size:13px;padding:10px 14px;border:1px solid #ffd590bb;color:#ffe8ae;margin:8px 5px 0 0}
+#strollPanel{position:absolute;left:3%;top:4%;font-size:12px;text-shadow:0 1px 5px #000}
+#strollPanel button{border:1px solid #fff5;margin-right:8px}
+@media(max-width:740px),(pointer:coarse){#strollPanel span{display:none}#strollPanel button{padding:8px 12px}}
+@media(max-width:520px){#walkCity,#cast,#study{font-size:11px;padding:8px;margin-right:2px}#menu{max-width:92vw}}
+h1{font:900 clamp(59px,min(8vw,12vh),114px)/1.03 "Hiragino Kaku Gothic ProN","Yu Gothic",system-ui;letter-spacing:-.06em;transform:skew(-6deg);margin:20px 0 26px;text-shadow:0 6px 0 #10091d,0 0 22px #211029}
+em{font-style:normal;color:#ff4267;text-shadow:0 4px 0 #650323,0 0 28px #ed124458}
+#menu{top:13%;max-width:min(620px,90vw)}#menu #mission{font-size:clamp(16px,1.42vw,22px);text-wrap:balance}
+#subtitle{color:#ffdfb0;font-size:14px;margin:8px 0;max-width:440px}
+#menu #play{font-size:17px;padding:16px 30px;background:#ffdf91;color:#26141b}
+#edition{letter-spacing:.12em}#credit{position:fixed;bottom:1%;left:0;width:100%;font-size:10px;text-align:center;color:#cfccd4;text-shadow:0 2px 3px black}
+#help{bottom:6%}#book{position:absolute;top:12%;right:3%;font-size:13px;border-radius:6px;padding:10px 14px;background:#14101bcf;border-left:3px solid #ffd893}
+#memo,#doorMemo{color:#ffdd94;word-spacing:4px}
+#routeBar{background:#ffffff3b;height:3px;margin:8px 0;width:190px}#routeFill{height:100%;background:#ffdf91}
+#decision,#arrival{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;background:#09071473;z-index:8;pointer-events:auto}
+#decision section,#doors{background:linear-gradient(135deg,#211726f7,#0e0e1bf7);border:1px solid #ffdcab60;border-radius:18px;box-shadow:0 20px 60px #0009;text-align:center;padding:28px;width:min(94vw,590px)}
+#decision h2{font-size:clamp(17px,2vw,23px);line-height:1.6;margin:18px 0}
+#decision button{width:48%;background:#302c3a;border-radius:10px;padding:17px 6px;vertical-align:top;border:1px solid #ffffff42}
+#decision #risk{background:#631532;border-color:#ff6388}
+#decision button span{display:block;font-size:13px;margin-top:6px;color:#ffeac4}#decision p{font-size:13px;color:#d4d0d5}
+#lastDeal,#doors small{font-size:11px;letter-spacing:0}
+#doors{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:min(95vw,750px);padding:14px;pointer-events:auto}
+#questionDoor{font-size:18px}#doorMemo{margin:3px 0 10px;font-size:15px}
+#roomList{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#roomList button{border:1px solid;border-radius:7px;padding:12px 2px;font-size:15px}
+button:disabled{opacity:.38}#ring{font-size:12px;color:#ffe2a6}
+#arrival{align-content:end;padding:0 4% 11vh;text-align:center;background:linear-gradient(transparent 40%,#100815df)}
+#arrival h2{font-size:clamp(21px,4vw,54px);margin:7px 0}
+@media(max-width:680px){#menu{top:14%}h1{font-size:15vw}#subtitle{font-size:13px}#edition{font-size:10px}#book{top:14%;font-size:10px;padding:6px}#routeBar{width:120px}#credit{font-size:8px}#roomList{grid-template-columns:1fr 1fr}#doors,#decision section{padding:12px}#decision button{font-size:14px}#decision button span{font-size:11px}#help{font-size:10px}}
+@media(max-height:630px){#menu{top:4%}h1{font-size:11vh;margin:8px 0}#help{display:none}#menu #play{padding:10px 14px;margin:5px 0}#decision section{padding:11px}#decision h2,#decision p{margin:6px 0}#doors{bottom:1%;padding:7px}#doors button{padding:6px}#credit{font-size:8px}}
+#ticket{border-left:3px solid #ff4767;background:#0a081cce;font:800 clamp(11px,1.35vw,16px) system-ui;padding:7px 10px;margin-top:7px;width:max-content}
+#bank{display:block;margin:8px auto 0;font:800 13px system-ui;border:1px solid #ffd98a;color:#ffde91;padding:7px 14px}
+#bank[hidden]{display:none}
+@media(max-height:540px){#hud{top:1%;font-size:17px}#ticket,#goal,#notice{font-size:10px;margin:3px 0}#meter{bottom:15%;padding:7px;font-size:12px}}
+#level{font-size:12px;border:1px solid #ffd98a;color:#ffdf94;padding:9px 13px;margin:4px 6px 4px 0}
+#contact{position:absolute;top:51%;left:50%;width:min(38vw,33vh);aspect-ratio:1;border:4px solid;border-radius:50%;box-shadow:0 0 24px currentColor,inset 0 0 16px currentColor;pointer-events:none}
+#contact:after{content:'';position:absolute;inset:-16%;border-radius:50%;border:2px dashed}
+#labOpen{color:#ffdf91}
+#labTop,#labBox{position:absolute;background:#0a0c18e8;border:1px solid #ffffff30;pointer-events:auto;border-radius:16px;font:700 14px system-ui;left:50%;transform:translateX(-50%);padding:10px 16px}
+#labTop,.labRow{display:flex;align-items:center;gap:10px}
+#labTop{top:3%;white-space:nowrap}#labBox{bottom:4%;width:min(92%,660px)}
+#labInfo{text-align:center;font-size:13px;color:#ffdf91}
+#labPanel button{padding:7px 13px;background:#3b3c4e;font-size:13px;white-space:nowrap}
+#labPanel button:hover{background:#56556b}#labPanel #labReplay{color:#221323;background:#ffdc83}
+#labPanel input{display:block;width:100%;min-width:0;accent-color:#ff4669;margin:6px 0}
+.labRow{margin-top:9px}.labRow label{flex:1;min-width:0;color:#ffe2aa;font-size:12px}
+@media(max-width:710px){#labTop{top:10%}#labPanel button{padding:6px 8px;font-size:11px}#labTop,#labBox{font-size:12px;padding:8px}#labInfo,.labRow label{font-size:10px}}
+@media(max-height:510px){#labTop{top:1%}#labBox{bottom:1%;padding:5px 9px}.labRow{margin-top:3px}}
+#domino{margin-top:5px;color:#81f8e2;font:800 clamp(11px,1.2vw,16px) system-ui;background:#071720d9;border-left:3px solid #52dac6;padding:6px 10px;width:max-content}
+#labTime{font:700 12px monospace;white-space:nowrap}#labDomino{text-align:center;color:#82f3e3;font-size:12px;line-height:1.6}
+#labPanel #labCrowd{color:#70ffe0;background:#163f43}
+@media(max-width:590px){.labRow{flex-wrap:wrap;gap:5px}#labPanel #labSeek{flex-basis:100%;margin:0}#labDomino{font-size:10px}}
+/* EVE / Midnight edition */
+:root{--acid:#cfff41;--ink:#080b13;--hot:#ff3d61;--paper:#f6f5ec;--line:#e5ebfa44}
+#ui{background:linear-gradient(180deg,#05091294,transparent 26%,transparent 70%,#04070cbf)}
+button{border-radius:4px;transition:background .15s,color .15s,transform .15s}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+button:hover{transform:translateY(-2px)}
+#menu{left:0;top:0;bottom:0;max-width:none;width:100%;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;padding:3vh 6vw 10vh;pointer-events:none;text-shadow:none;background:linear-gradient(92deg,#04070df5 0%,#050713e8 22%,#08091999 40%,transparent 69%);isolation:isolate}
+#menu:before{display:none}
+#menu:after{content:'';position:absolute;height:57%;width:4px;top:19%;left:3.1%;background:linear-gradient(var(--acid) 0 13%,transparent 13% 15%,#ffffff39 15% 94%,var(--hot) 94%);transform:skew(-5deg)}
+#edition{color:var(--acid);font:800 12px ui-monospace,monospace;letter-spacing:.16em}
+#titleArt{font:1000 clamp(68px,min(8.3vw,12vh),155px)/.98 "Hiragino Kaku Gothic StdN","Hiragino Sans",system-ui;letter-spacing:-.07em;color:var(--paper);transform:skew(-9deg);margin:2vh 0 1.7vh .17em;text-shadow:3px 5px #111523;-webkit-text-stroke:.018em}
+#titleArt em{color:var(--acid);text-shadow:4px 6px #101819;display:inline-block;position:relative}
+#titleArt em:after{content:"MIDNIGHT  /  00:00";font:900 10px ui-monospace,monospace;letter-spacing:.18em;position:absolute;right:-3px;top:9%;transform:translateX(100%);writing-mode:vertical-rl;color:#fff;-webkit-text-stroke:0}
+#statusTitle{font:1000 italic clamp(42px,6vw,98px)/1.08 system-ui;color:var(--acid);max-width:80vw;letter-spacing:-.055em;margin:1vh 0}
+#menu #mission{font:750 clamp(14px,min(1.3vw,2.4vh),22px)/1.55 system-ui;margin:.6vh 0 1.7vh;color:#fafaff}
+#difficulty{display:flex;gap:5px;pointer-events:auto}
+#difficulty button{background:#121421c9;border:1px solid #ffffff52;padding:10px 15px;color:#d5d6df;font:850 12px system-ui;letter-spacing:.045em;border-radius:2px}
+#difficulty button[aria-pressed=true]{color:var(--acid);border-color:var(--acid);background:#b8ff381c;box-shadow:inset 0 -3px var(--acid)}
+#subtitle,#result{font:700 14px/1.6 system-ui;color:#e5e9f0;margin:10px 0;letter-spacing:.015em;max-width:90vw}
+#result{color:var(--acid);margin:0 0 12px}
+#menu #play{margin:1vh 0;background:var(--acid);color:#121510;border:0;box-shadow:none;font-size:19px;font-weight:950;min-width:290px;border-radius:0;clip-path:polygon(0 0,100% 0,100% 70%,94% 100%,0 100%);padding:15px 28px;text-align:left;letter-spacing:.09em}
+#menu #play:hover{background:white;transform:translateX(5px)}
+#best{color:white;font:bold 13px ui-monospace,monospace;letter-spacing:.06em}
+#sideMenu{display:flex;margin-top:1.4vh;flex-wrap:wrap;gap:7px}
+#sideMenu button{display:block;background:#10121dc9;border:1px solid #ffffff36;border-radius:3px;font-size:12px;padding:9px 11px;color:#e5e7ef;margin:0}
+#sideMenu button:hover{color:var(--acid);border-color:var(--acid)}
+#help{font-size:12px;color:#d4d6df;bottom:5.4%;line-height:1.9;letter-spacing:.02em}
+#help kbd{color:white;border-color:#fff4;border-radius:3px}
+#sound{border:1px solid #ffffff40;border-radius:3px;top:3%;right:2%;background:#080b16c9;padding:8px 12px}
+#credit{font-size:10px;opacity:.82}
+#hud{position:fixed;top:3%;left:2.5%;width:clamp(206px,23vw,337px);font:850 14px system-ui;text-shadow:none}
+#scoreBox{background:linear-gradient(100deg,#070b16ee,#080b18a8);border-top:3px solid var(--acid);padding:10px 15px 12px;clip-path:polygon(0 0,100% 0,100% 89%,94% 100%,0 100%)}
+#scoreBox small{font:800 10px monospace;color:#b2bfd1;letter-spacing:.19em}
+#score{font:900 italic 32px/1.1 system-ui;letter-spacing:-.025em;font-variant-numeric:tabular-nums;display:block}
+#lives{color:var(--acid);float:right;font-size:17px;letter-spacing:2px}
+#ticket{font:800 14px system-ui;background:transparent;border:0;padding:0;margin:6px 0}
+#time{position:fixed;top:2.5%;background:#060911dd;padding:6px 27px 9px;border-bottom:2px solid var(--acid);font:950 italic clamp(24px,3vw,45px)/1.1 system-ui;letter-spacing:-.04em;clip-path:polygon(0 0,100% 0,87% 100%,13% 100%)}
+#goal{margin:9px 0 0;color:#e0e0eb!important;font:750 12px system-ui;letter-spacing:0}
+#routeBar{width:95%;margin:6px 0 0;height:4px;background:#ffffff35}#routeFill,#power{background:var(--acid);height:100%}
+#chain{position:fixed;right:3%;top:23%;font:1000 italic clamp(20px,3.1vw,50px)/1 system-ui;letter-spacing:-.045em;color:var(--acid);text-shadow:2px 3px 3px #000}
+#domino,#task,#notice,#buffs{margin-top:6px;background:#080b17df;padding:7px 10px;border-left:3px solid var(--acid);font:800 13px system-ui;color:white;letter-spacing:0;width:fit-content}
+#domino{color:#94ebff;border-color:#94ebff}
+#task{color:#fff2ae;border-color:#ffae43}
+#notice:empty,#task:empty,#buffs:empty{display:none}
+#book{right:2%;top:10%;background:#080b17db;border-left:0;border-right:3px solid var(--acid);border-radius:0;color:#e1e2ea}
+#memo,#doorMemo{color:var(--acid)}
+#bar{height:2px;background:var(--hot);margin:4px 0}
+#drive{position:fixed;right:2.5%;bottom:7%;width:156px;background:#080b17df;padding:8px;border:1px solid #ffffff45}
+#special{width:100%;background:#cfef4e;color:#050914;font:950 15px system-ui;padding:10px;pointer-events:auto}
+#special:disabled{color:#fff;background:none;opacity:.85}
+#rail{background:#ffffff29;height:4px;margin-top:4px}
+#meter{bottom:7%;background:#080b18f5;border:1px solid #ffffff45;border-bottom:3px solid var(--acid);border-radius:4px;padding:12px 22px}
+#track{height:14px;border-radius:1px;background:repeating-linear-gradient(90deg,#383f53 0 4%,#596173 4% 4.3%)}
+#window{background:#59d980;border-radius:0}#window:before{background:#dbff7f}
+#needle{background:white;box-shadow:0 0 9px white}
+#bank{border-radius:2px;color:var(--acid);border-color:#cfff4166}
+#guard{position:absolute;inset:-6px;background:#52142ee6;color:#ff5570;text-align:center;font:1000 50px/64px system-ui;border-radius:50%;border:2px solid}
+#aim{background:var(--acid);color:#060914;text-shadow:none;border-radius:0;letter-spacing:.06em}
+#flare,#sprint{position:absolute;left:50%;transform:translate(-50%,-50%) skew(-10deg);text-align:center;text-shadow:0 4px 13px #000c;top:34%;white-space:nowrap;z-index:3}
+#flareText{font:1000 clamp(40px,7vw,115px)/1 system-ui;letter-spacing:-.06em}
+#flareDetail{background:#070916ee;color:white;padding:5px 18px;display:block;letter-spacing:.12em;font-size:14px}
+#shade{position:fixed;inset:0;box-shadow:inset 0 0 13vw 3vw #f11041;opacity:0}
+#sprint{top:69%;padding:13px 28px 17px;background:#080b19ed;border:1px solid #fff4;width:min(82vw,340px)}
+#sprintKey{display:block;font-size:32px}#sprintLine{background:var(--acid);height:5px;margin-top:6px}
+#sprintCount{font:bold 11px monospace;letter-spacing:.23em}
+#decision section,#doors{background:#0b0e1af7;border:1px solid #ffffff45;border-top:4px solid var(--acid);border-radius:3px}
+#decision button,#roomList button{border-radius:3px}
+#decision #risk{background:#cfff4114;color:var(--acid);border-color:var(--acid)}
+#decision #safe{background:#212738}
+#decision #reward,#location{color:var(--acid)}
+#decision p{line-height:1.7;margin:12px auto}
+#arrival h2{color:var(--acid);text-shadow:2px 2px 8px #070811}
+@media(pointer:coarse),(max-width:760px){
+ #drive{right:2%;top:18%;bottom:auto;width:105px;padding:4px}#special{padding:7px;font-size:12px}
+ #meter{bottom:18%;width:min(94vw,385px)}
+ #hud{width:44vw;left:2%;top:2%}#scoreBox{padding:6px 8px}#score{font-size:22px}
+ #ticket,#task,#domino,#goal,#notice,#buffs{font-size:10px}
+ #lives{font-size:11px;letter-spacing:0}#time{font-size:20px;padding:7px 16px;left:56%}
+ #book{font-size:10px;top:10%;padding:6px}#chain{top:28%}#flareDetail{font-size:11px}
+ #sprint{top:62%}
+}
+@media(max-width:700px){
+ #titleArt{font-size:min(17vw,11vh)}#menu{left:0;top:0;max-width:100%;padding:6vh 6vw 12vh}
+ #menu #mission{font-size:14px;max-width:88vw}#difficulty button{padding:9px 10px;font-size:10px}
+ #edition{font-size:10px}#menu #play{min-width:190px;padding:12px 20px;font-size:16px}
+ #best,#subtitle,#result{font-size:11px}#sideMenu{max-width:90vw}#sideMenu button{font-size:11px;padding:8px}
+ #help{display:none}#menu:after{display:none}#menu{background:linear-gradient(90deg,#050711d9,transparent 130%)}
+}
+@media(max-height:600px){#titleArt{font-size:13vh;margin:5px}#menu{padding:1vh 6vw}#menu #mission,#subtitle,#result,#sideMenu{margin:4px 0}#menu #play,#sideMenu button,#difficulty button{padding:7px 11px;margin:2px}#help{display:none}#menu #mission{font-size:13px}#meter{padding:6px 15px;font-size:12px}#score{font-size:20px}}
+/* 手配度・連打・停電 */
+#heat{margin-top:6px;background:#080b17df;padding:6px 10px;border-left:3px solid;font:800 13px system-ui;width:fit-content}#heat b{color:#ff4c6e}
+#mash{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:min(88vw,430px);text-align:center;background:#0a0b18f2;border:2px solid #fff;padding:9px 18px 8px;z-index:4;font:900 clamp(16px,1.6vw,21px) system-ui}
+#mashTrack{height:18px;background:#343a4d;margin:7px 0 5px;overflow:hidden}#mashFill{height:100%;width:0}
+#mashHelp{color:var(--acid);font-size:15px}
+#mash.mini{bottom:9%;width:220px;padding:6px 10px;border:0;background:#080b17c4;font-size:13px}#mash.mini #mashTrack{height:7px;margin:5px 0 0}#mash.mini #mashHelp{display:none}
+#blackout,#siren{position:fixed;inset:0;opacity:0;pointer-events:none}
+#blackout{background:radial-gradient(ellipse 46% 52% at 50% 58%,#02030a14 0%,#02030a9c 60%,#010207d6 100%)}
+@media(pointer:coarse),(max-width:760px){#heat{font-size:10px}#mash{bottom:15%}#mash.mini{bottom:15%;width:150px}}
+/* スマホ。親指の届く下側に操作、上側に情報をまとめる。 */
+.phone{--l:max(10px,env(safe-area-inset-left));--r:max(10px,env(safe-area-inset-right));--t:max(8px,env(safe-area-inset-top));--b:max(14px,env(safe-area-inset-bottom))}
+.phone *{-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.phone body{overscroll-behavior:none;position:fixed;inset:0}
+.phone #subtitle{white-space:pre-line}
+.phone #sound,.phone #pause{position:absolute;top:var(--t);width:44px;height:44px;padding:0;font-size:17px;border:1px solid #ffffff40;border-radius:8px;background:#080b16c9;text-align:center}
+.phone #sound{right:var(--r)}.phone #touch #pause{right:calc(var(--r) + 50px);padding:0}
+.phone #touch{display:block;position:absolute;inset:0;width:auto;pointer-events:none}
+.phone #touch>#left,.phone #touch>#right{display:none}
+.phone #touch.stroll>#left,.phone #touch.stroll>#right{display:block;position:absolute;bottom:var(--b);width:76px;height:76px;font-size:24px}
+.phone #touch.stroll>#left{left:var(--l)}.phone #touch.stroll>#right{left:calc(var(--l) + 86px)}
+.phone .stroll #pad,.phone .stroll #drive,.phone .stroll #bank{display:none}
+.phone #pad{position:absolute;left:var(--l);bottom:var(--b);width:calc(100% - 154px - var(--l) - var(--r));max-width:330px;height:92px;border:1px solid #ffffff38;border-radius:18px;background:linear-gradient(90deg,#ffffff12,#ffffff05 50%,#ffffff12);pointer-events:auto;display:grid;place-items:center;font:800 14px system-ui;color:#ffffffb8;text-shadow:0 1px 4px #000}
+.phone #knob{position:absolute;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#cfff41d0;box-shadow:0 0 18px #cfff4180}
+.phone #touch #hit{position:absolute;right:var(--r);bottom:var(--b);width:122px;height:122px;padding:0;margin:0;border-radius:50%;font:950 21px system-ui;background:#2a3044e6;border:3px solid #ffffff70;transition:none}
+.phone #touch #hit:hover{transform:none;filter:none}.phone #touch #hit:active{transform:scale(.93)}
+.phone #touch #hit.ready{background:#f0224b;border-color:#fff}.phone #touch #hit.now{background:#35d47d;border-color:#fff;color:#04140b;box-shadow:0 0 0 7px #35d47d55}
+.phone #touch #hit.danger{background:repeating-linear-gradient(45deg,#1746c8 0 14px,#c51231 14px 28px);border-color:#fff}
+.phone #touch #hit.mash{background:#ffb52e;color:#201200;border-color:#fff;animation:mash .16s infinite alternate}@keyframes mash{to{transform:scale(1.08)}}
+.phone #drive{position:absolute;left:auto;top:auto;right:var(--r);bottom:calc(var(--b) + 126px);width:122px;padding:0;background:none;border:0}
+.phone #drive #special{height:42px;padding:0;border-radius:21px;font-size:17px;box-shadow:0 0 18px #cfff4199}.phone #drive #special:disabled{height:26px;font-size:12px;box-shadow:none;background:#080b17b0}.phone #rail{height:6px}
+.phone #touch #bank{position:absolute;left:var(--l);bottom:calc(var(--b) + 100px);margin:0;padding:0 16px;height:46px;font-size:13px;background:#0a1020f0;border:1px solid var(--acid);border-radius:23px}
+.phone #hud{left:var(--l);top:var(--t);width:min(46vw,215px)}
+.phone #scoreBox{padding:5px 9px 7px}.phone #scoreBox small{display:none}.phone #score{font-size:21px}.phone #lives{font-size:13px;line-height:25px}
+.phone #ticket{font-size:11px;margin:4px 0}.phone #goal{font-size:10px;margin:2px 0 4px;white-space:nowrap;overflow:hidden}
+.phone #heat,.phone #task,.phone #domino,.phone #buffs{font-size:11px;padding:4px 8px;margin-top:4px}
+.phone #time{left:calc(50% + 27px);top:var(--t);font-size:23px;padding:7px 15px}
+.phone #book{right:var(--r);top:calc(var(--t) + 52px);font-size:11px;padding:5px 9px}
+.phone #notice{position:fixed;left:50%;top:calc(var(--t) + 136px);transform:translateX(-50%);width:max-content;max-width:92vw;font-size:13px;padding:7px 12px;margin:0;border:0;border-bottom:2px solid var(--acid);text-align:center}
+.phone #aim{display:none}
+.phone #meter,.phone #mash,.phone #mash.mini{bottom:calc(var(--b) + 178px);width:min(92vw,380px)}
+.phone #meter{padding:8px 16px;font-size:14px;background:#080b18e0}.phone #track{margin:8px 0;height:20px}.phone #needle{height:30px;top:-5px;width:6px}.phone #choice{font-size:12px}
+.phone #mash{bottom:calc(var(--b) + 140px)}.phone #mash.mini{bottom:calc(var(--b) + 132px);left:calc(var(--l) + 66px);width:130px;padding:4px 8px}
+.phone #chain{top:auto;right:auto;left:50%;transform:translateX(-50%);top:calc(var(--t) + 178px);font-size:22px}
+.phone #alarm{top:calc(var(--t) + 178px);padding:8px 16px 11px}
+.phone #sprint{top:62%;pointer-events:none}
+.phone #difficulty button{padding:13px 13px;font-size:12px}.phone #sideMenu button{padding:12px 11px}
+.phone #decision button{min-height:78px}.phone #roomList button{min-height:54px;font-size:16px}.phone #ring{min-height:44px}
+.phone #decision p:not(#reward){display:none}
+.phone #flare{top:40%}.phone #flareText{font-size:clamp(34px,10vw,64px)}
+@media(orientation:landscape){
+ .phone #subtitle{white-space:normal;font-size:12px}.phone #titleArt{font-size:12vh}.phone #flare{top:38%}
+ .phone #difficulty button{padding:9px 13px}.phone #sideMenu button{padding:9px 11px}
+ .phone #pad{width:min(38vw,330px);height:84px}.phone #hud{width:205px}.phone #time{left:50%}
+ .phone #notice{top:calc(var(--t) + 46px)}.phone #chain,.phone #alarm{top:calc(var(--t) + 86px)}
+ .phone #meter,.phone #mash{bottom:var(--b);width:min(38vw,320px);left:auto;right:calc(var(--r) + 136px);transform:none!important;padding:6px 14px}
+ .phone #mash{left:50%;right:auto;transform:translateX(-50%)!important}
+ .phone #mash.mini{bottom:calc(var(--b) + 88px);left:calc(var(--l) + 66px)}.phone #touch #bank{bottom:calc(var(--b) + 92px)}
+ .phone #touch #hit{width:112px;height:112px}.phone #drive{bottom:calc(var(--b) + 118px);width:112px}
+ .phone #sprint{top:auto;bottom:0;transform:translate(-50%,0) skew(-10deg)}
+}
+#loading{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;padding:20px;background:#070a14;color:#cfff41;font:800 17px system-ui}@media(pointer:coarse){#loading{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#070a14;color:#cfff41;font:800 17px system-ui}}
+</style>
+<body><div id="loading">歌舞伎町を準備中…</div><div id="ui">
+<div id="blackout"></div>
+<div id="menu"><small id="edition">12.24　／　SHINJUKU　　•　　EVE BREAKER</small>
+<div id="statusTitle" hidden></div><h1 id="titleArt">歌舞伎町<br><em>午前０時</em></h1>
+<p id="mission"></p><div id="difficulty"><button id="difficulty0">STANDARD</button><button id="difficulty1">HARD</button><button id="difficulty2">NIGHTMARE</button></div><div id="subtitle"></div><small id="result" hidden></small>
+<div><button id="play">一番街へ出発　→</button>　<small id="best"></small></div>
+<div id="sideMenu"><button id="level" hidden></button><button id="home" hidden>タイトルへ</button><button id="labOpen">タックル研究室</button><button id="walkCity">散歩</button><button id="cast">人物図鑑</button><button id="study">主人公を見る</button></div></div>
+<section id="labPanel" hidden>
+<div id="labTop"><button id="labBack">← 戻る</button><b>タックル研究室</b><button id="labPrev">◀</button><span id="labNumber"></span><button id="labNext">▶</button></div>
+<div id="labBox">
+<div id="labInfo"></div><div id="labDomino"></div>
+<div class="labRow"><button id="labCrowd">ドミノ ON</button><button id="labReplay">もう一度</button><button id="labPause">一時停止</button><button id="labSlow">1.0×</button><span id="labTime"></span><input aria-label="再生位置" type="range" id="labSeek" min="0" max="600" value="0"></div>
+<div class="labRow"><label>角度　<span id="labDirection"></span><input type="range" id="labangle" min="-55" max="55" value="-55" step="5"></label><label>勢い　<span id="labPower"></span><input type="range" id="labspeed" min="7" max="18" value="12"></label><label>カメラ<input type="range" id="labcam" min="-50" max="50" value="0"></label></div>
+</div></section>
+<div id="credit">出典：国土交通省 PLATEAU 3D都市モデル 新宿区2025（www.mlit.go.jp/plateau）を加工して作成　／　店名・人物・物語は架空</div>
+<div id="book" hidden>店の目印　<b id="memo"></b></div>
+<div id="decision" hidden><section><small id="location"></small>
+<h2 id="question"></h2>
+<button id="safe"><b>1　回復する</b><span id="detailSafe"></span></button>
+<button id="risk"><b>2　強化に挑戦</b><span id="detailRisk"></span></button>
+<p id="reward"></p><p>次の地点までに成功すると強化・目印・＋4秒・1,800 pt。失敗すると目印を聞き逃す。</p><small id="lastDeal"></small></section></div>
+<div id="doors" hidden><b id="questionDoor"></b><p id="doorMemo"></p>
+<div id="roomList"><button id="room0"></button><button id="room1"></button><button id="room2"></button><button id="room3"></button></div>
+<button id="ring">H　電話で目印を聞く　−5秒</button><small>番号キーかタップで入店　／　間違えると −9秒</small></div>
+<div id="arrival" hidden><small>12.24　／　KABUKICHO</small><h2>ハプニングバーに着きました！</h2><span id="receipt"></span></div>
+<div id="personInfo" hidden><small id="serial"></small><b id="costume"></b><span id="metrics"></span></div><div id="viewer" hidden><small>ドラッグで回転 ・ スクロールで拡大</small><span id="cycling" hidden><button id="prev">← 前の人</button><button id="next">次の人 →</button><button id="together">二人で見る</button><button id="emotion">表情　自動</button></span><button id="idle">待機</button><button id="gait" class="active">歩行</button><button id="fast">早足</button><button id="slow">0.35 ×</button><button id="portrait">顔を拡大</button><button id="detail">服を拡大</button><button id="back">戻る</button></div>
+<div id="duel" hidden><b id="duelLife"></b><span id="duelHint"></span><div id="duelBar"></div></div><div id="hud" hidden>
+<span id="time"></span>
+<div id="scoreBox"><b id="lives"></b><small>SCORE</small><b id="score"></b><div id="bar"></div><div id="ticket"></div><div id="goal"></div><div id="routeBar"><div id="routeFill"></div></div></div>
+<div id="heat" hidden></div><div id="chain"></div><div id="domino" hidden></div><div id="task"></div><div id="buffs"></div><div id="notice"></div>
+<div id="drive"><button id="special" disabled></button><div id="rail"><div id="power"></div></div></div></div>
+<div id="siren"></div><div id="shade"></div><div id="flare" hidden><div id="flareText"></div><span id="flareDetail"></span></div>
+<div id="sprint" hidden><span id="sprintCount"></span><b id="sprintKey"></b><div id="sprintLine"></div></div>
+<div id="mash" hidden><b id="mashText"></b><div id="mashTrack"><div id="mashFill"></div></div><span id="mashHelp"></span></div>
+<div id="alarm" hidden><b id="alertText"></b><span id="alertHelp"></span><div id="alertBar"></div></div><div id="contact" hidden></div><div id="burst"></div>
+<div id="focus" hidden>
+<div id="marker"><div id="iris"></div><span id="guard" hidden>×</span></div>
+<div id="meter"><div id="choice"></div><div id="track"><div id="window"></div><div id="needle"></div></div><b id="cue"></b><button hidden id="bank"></button></div>
+</div>
+<div id="strollPanel" hidden><button id="leaveCity">←　戻る</button><button id="lookCity">視点切替</button><span>ドラッグで見回す　・　スペースで立ち止まる</span></div><button id="sound">♪　音 ON</button><div id="pop"></div><div id="aim"></div>
+<div id="help"><kbd>A D</kbd>　移動・赤い×を避ける　 <kbd>W</kbd>　加速　 <kbd>S</kbd>　停止　　 <kbd>SPACE</kbd>　タックル・連打でダッシュ　　 <kbd>P</kbd>　一時停止</div>
+<div id="touch" hidden><div id="pad"><i id="knob" hidden></i><span id="padText"></span></div><button id="left">◀</button><button id="right">▶</button><button id="pause">Ⅱ</button><button id="hit">突破！</button></div><div id="debug"></div></div>
+<script>
+var texEnd='.bin'
+;(async()=>{
+ const show=t=>{const e=document.getElementById('loading');if(e)e.textContent=t}
+ try{
+  if(!('DecompressionStream' in window))return show('ブラウザが古いため遊べません。iPhone は iOS 16.4 以上が必要です。')
+  const res=await fetch('game.bin?v=88d55e27');if(!res.ok)throw Error(res.status)
+  const total=17629570,reader=res.body.getReader(),got=[];let n=0
+  for(;;){const {done,value}=await reader.read();if(done)break;got.push(value);n+=value.length;show('読み込み中　'+Math.min(100,Math.round(100*n/total))+'%')}
+  show('歌舞伎町を準備中…')
+  let bytes=new Uint8Array(await new Blob(got).arrayBuffer())
+  if(bytes[0]===31&&bytes[1]===139)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+  let at=0;const read=new TextDecoder()
+  for(const size of [670972,4990,17476787,24374,542052,5126,46153,15005,7546,4262,13909553,5528,2283051,495687,3619,16935,2020817,230142,43142,9778,14511,7999,15538,6499,22428,5601,23092,4941]){
+   const s=document.createElement('script');s.textContent=read.decode(bytes.subarray(at,at+size));at+=size
+   document.body.append(s);s.remove();await new Promise(r=>setTimeout(r))
+  }
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
+ }catch(e){console.error(e);show('読み込めませんでした。通信を確認して、開き直してください。')}
+})()
+</script></body></html>
